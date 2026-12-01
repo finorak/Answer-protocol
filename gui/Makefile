@@ -6,7 +6,6 @@ SDL_TTF_SOURCE = $(HOME)/src/SDL_ttf
 
 SERVER_IP ?= 
 
-DEBUGFLAGS = -g -fsanitize=thread
 LIBS = $(shell pkg-config --cflags --libs sdl2 SDL2_ttf) -pthread
 
 CPP_LINT = $(HOME)/.venv/bin/cpplint
@@ -61,7 +60,7 @@ lint:
 	fi
 	find . -type f -name "*.cpp" -print0 | xargs -0 $(CPP_LINT)
 
-clean:
+fclean:
 	rm -rf ./$(NAME) $(HOME)/.venv
 
-re: clean all
+re: fclean all

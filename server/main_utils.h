@@ -66,6 +66,8 @@ void		print_ip_addr(void);
 int			player_id(int client_fd, t_world world);
 
 t_signal	val_exec(int client_fd, char *buf, t_world *world);
+int			f_accept(t_data *data, t_server_routine *rout);
+void		f_protect_(t_client *cli, void *arg);
 
 // helper for group as the 25 lines suck
 void		cpy(t_signal *result, t_command test);

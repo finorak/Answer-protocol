@@ -85,7 +85,7 @@ Header::Header(App* app, int width, float scale, Server* server)
   Group* server_count = new Group(app, 0, 0, {});
   Text* server_label =
       add_text(server_count, app, 0, 0, "ON SERVER", px(10), muted, px(1));
-  Text* server_value =
+  server_value =
       add_text(server_count, app, server_label->measureWidth() + px(5), 0,
                server->ip, px(10), text_color);
   stats_widths.push_back(server_value->x + server_value->measureWidth());
@@ -143,6 +143,16 @@ void Header::update_hp() {
 
   stats_widths[2] = health_value->x + health_value->measureWidth();
 
+  layout_stats();
+}
+
+void Header::update_on_server() {
+  string response = this->server->request("WHO");
+  if (response.substr(0, 2) != "OK") return;
+
+  string players = response.substr(11);
+  server_value->text = players;
+  stats_widths[3] = server_value->x + server_value->measureWidth();
   layout_stats();
 }
 

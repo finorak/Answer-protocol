@@ -6,7 +6,7 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 09:06:44 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/21 19:10:20 by finorako         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:54:17 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	cmd_connect(t_command test, int client_fd, t_world *g_world,
 		index++;
 	}
 	log_date();
-	ft_printf("INFO: Client ip %s has changed his name %s into %s\n",
+	ft_printf("INFO: AUTHENTIFICATION (ip=%s)"
+		" has changed his name %s into %s\n",
 		player->ip, player->name, test.message);
 	strcpy(player->name, test.message);
 	strcpy(result->message, "OK connected\n");

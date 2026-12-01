@@ -6,11 +6,12 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 09:34:16 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/27 10:01:02 by irraheri         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:41:42 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../main_utils.h"
+#include <stdio.h>
 #include <string.h>
 
 static int	consequence(t_player *player, int client_fd, t_signal *result,
@@ -51,7 +52,7 @@ static int	attack(t_npc *attacked, int client_fd, t_world *g_world,
 			result, g_world))
 		return (1);
 	log_date();
-	ft_printf("%s attacked %s (-%d for damage=%d)\n",
+	ft_printf("INFO: ATTACK %s -> %s (-%d for damage=%d)\n",
 		get_player_by_fd(client_fd, g_world)->name, attacked->id,
 		attacker_damage, damage);
 	strcpy(result->message, "OK {\"attacker_hp\" : ");

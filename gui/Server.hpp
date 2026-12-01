@@ -7,6 +7,7 @@
 #include <deque>
 #include <mutex>
 #include <string>
+#include <functional>
 
 class TAPInterface;
 
@@ -22,6 +23,7 @@ class Server
         std::condition_variable response_ready;
         std::deque<std::string> pending_responses;
         std::deque<std::string> pending_events;
+        std::function<void()> close_window;
         bool client_thread_started;
 
         Server(char *ip);

@@ -38,6 +38,10 @@ void Window::run() {
   SDL_Event event;
   bool connected = false;
 
+  server->close_window = [&running]() {
+    running = false;
+  };
+
   App app{this->window, this->renderer, {}};
 
   App* app_ptr = &app;

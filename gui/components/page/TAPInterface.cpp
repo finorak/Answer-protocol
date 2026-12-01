@@ -83,12 +83,12 @@ TAPInterface::TAPInterface(App* app, int width, int height, Server* server)
 void TAPInterface::update_data() {
   inventory->update_inventory();
   environment->look();
+  header->update_on_server();
 }
 
 void TAPInterface::render(int origin_x, int origin_y) {
   if (environment->actualize || inventory->actualize) {
-    environment->look();
-    inventory->update_inventory();
+    update_data();
   }
   environment->actualize = false;
   inventory->actualize = false;

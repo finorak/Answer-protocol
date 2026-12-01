@@ -6,7 +6,7 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:41:16 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/27 09:51:17 by irraheri         ###   ########.fr       */
+/*   Updated: 2026/11/23 06:48:52 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ static void	server_act(t_signal *rec, int client_fd)
 	int	i;
 
 	i = 0;
+	ft_send(client_fd, rec->message, g_data.world, 0);
 	while (i < rec->players_0.len)
 	{
 		ft_send(atoi(rec->players_0.ids[i]), rec->messages_0,
@@ -63,7 +64,7 @@ static void	*client_host(void *arg)
 {
 	t_client	cli;
 
-	cli.id = ((t_server_routine *)arg)->client_fd;
+	f_protect_(&cli, arg);
 	while (1)
 	{
 		memset(cli.buf, 0, sizeof(cli.buf));
@@ -90,10 +91,10 @@ static void	*client_host(void *arg)
 static void	server_routine(void)
 {
 	t_server_routine	rout;
+	int					fd;
 
 	rout.addr_len = sizeof(rout.client_addr);
-	rout.client_fd = accept(g_data.server.server_fd,
-			(t_sock *)&rout.client_addr, &rout.addr_len);
+	fd = f_accept(&g_data, &rout);
 	if (rout.client_fd < 0)
 		return ;
 	pthread_mutex_lock(&g_data.trafic);
@@ -109,16 +110,17 @@ static void	server_routine(void)
 	ft_send(rout.client_fd, "OK hello proto=1\n", g_data.world, 0);
 	pthread_mutex_unlock(&g_data.trafic);
 	log_date();
-	ft_printf("INFO: Player %d is CONNECTED (%s)\n", player_id(rout.client_fd,
-			*g_data.world), rout.client_ip);
-	pthread_create(&rout.client_mess_rec, NULL, client_host, &rout);
+	ft_printf("INFO: CONNECTION PLAYER %d (%s)\n", player_id(
+			rout.client_fd, *g_data.world), rout.client_ip);
+	pthread_create(&rout.client_mess_rec, NULL,
+		client_host, (void *)(intptr_t)fd);
 	pthread_detach(rout.client_mess_rec);
 }
 
 int	main(int argc, char **argv)
 {
 	if (argc != 2)
-		return (ft_printf("run with %s <world.json>\n", argv[0]), 1);
+		return (ft_printf("ERROR: run with %s <world.json>\n", argv[0]), 1);
 	g_data.buffer = get_buffer(argv[1], get_buffer_size(argv[1]));
 	g_data.world = (t_world *)calloc(1, sizeof(t_world));
 	if (!init_world_data(g_data.world, g_data.buffer))
@@ -128,11 +130,14 @@ int	main(int argc, char **argv)
 	ft_printf("INFO: Server IP address ");
 	print_ip_addr();
 	define_server_property(&g_data.server);
+	if (setsockopt(g_data.server.server_fd, SOL_SOCKET, SO_REUSEADDR,
+			&(int){1}, sizeof(int)) < 0)
+		return (ft_printf("ERROR %d: setsockopt failed\n", errno), 1);
 	signal(SIGINT, handle_shutdown);
 	signal(SIGTERM, handle_shutdown);
 	if (bind(g_data.server.server_fd, (t_sock *)&(g_data.server.address),
 			sizeof(g_data.server.address)) < 0)
-		return (ft_printf("Error %d: socket currently in use\n", errno), 1);
+		return (ft_printf("ERROR %d: socket currently in use\n", errno), 1);
 	listen(g_data.server.server_fd, 128);
 	log_date();
 	ft_printf("INFO: Server is initialized\n");

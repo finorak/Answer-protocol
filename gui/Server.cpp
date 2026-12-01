@@ -21,6 +21,7 @@
 #include "gui/common.h"
 #include "gui/components/features/Environment.hpp"
 #include "gui/components/features/Inventory.hpp"
+#include "gui/components/features/Header.hpp"
 #include "gui/components/features/Protocol.hpp"
 #include "gui/components/page/TAPInterface.hpp"
 
@@ -116,8 +117,6 @@ void Server::on_event(string event) {
       getline(stream >> ws, message);
       tap_interface->inventory->add_message(get_timestamp(), username, message,
                                             category);
-    } else if (type == "PRESENCE") {
-      tap_interface->environment->look();
     } else {
       tap_interface->update_data();
     }
@@ -152,9 +151,16 @@ string Server::request(string request_msg) {
   }
   request_msg += "\n";
   cout << request_msg;
+  if (request_msg == "QUIT\n")
+    close_window();
   if (send(sock, request_msg.c_str(), request_msg.size(), MSG_NOSIGNAL) !=
       static_cast<ssize_t>(request_msg.size())) {
     return "";
+  }
+
+  if (request_msg.substr(0, 7) == "CONNECT") {
+    tap_interface->header->update_username(request_msg.substr(8,
+      request_msg.size() - 9));
   }
 
   unique_lock<mutex> lock(message_mutex);
@@ -249,7 +255,7 @@ int Server::connect_to_server() {
     sock = -1;
     return 0;
   }
-  std::printf("OK hello proto=2\n");
+  std::printf("OK hello proto=1\n");
   return 1;
 }
 
