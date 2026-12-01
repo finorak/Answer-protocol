@@ -127,6 +127,7 @@ void Environment::show_npcs() {
         [this, npc]() {
           log_protocol(server->request("ATTACK " + npc));
           this->update_hp();
+          actualize = true;
         },
         {11, 26, 46, 255}, blue_light, 0, {37, 70, 107, 255}, {16, 39, 68, 255},
         {11, 26, 46, 255}, 10, 1, true));

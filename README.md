@@ -27,9 +27,11 @@ _This project has been created as part of the 42 curriculum by irraheri, mrazaka
     - [Server](#server)
     - [GUI](#gui-1)
     - [World](#world)
+    - [World Design](#world-design)
   - [What need to be improvised](#what-need-to-be-improvised)
     - [Performance](#performance)
     - [Data Management](#data-management)
+    - [AI Usage](#ai-usage)
 <!--toc:end-->
 
 ## Description
@@ -64,7 +66,7 @@ This project has been created by 3 people: `irraheri`, `mrazakam` and `finorako`
 
 - `make`: Build all the program
 - `make run-server`: run the server
-- `make run-client-cli SERVER_IP={server_ip}`: run the client cli
+- `make run-client SERVER_IP={server_ip}`: run the client cli
 - `make run-client-gui SERVER_IP={server_ip}`: run the client with a gui
 - `make lint`: doing a static lint check
 - `make lint` inside gui for cpplint
@@ -83,7 +85,7 @@ Now that you are logged in, It should be fairly intuitive how to use it.
 
 #### CLI
 
-First of all run `make run-client-cli`
+First of all run `make run-client`
 
 Now that you lanched it, you have the set of command bellow:
 
@@ -131,6 +133,9 @@ use an arbitrary value of attack and damage caused by npc and player.
 The moment the player's life reach 0 they spawn in the first zone as it is
 considered safe.
 
+Since we used the health as a linear value, we decided to go with just
+spawning the player in the start zone with their full health.
+
 ## Quest System
 
 For the quest system, we for now only implemented `take` and `kill` but
@@ -164,11 +169,9 @@ Bellow is an example of a full output:
 ```
 [Tue Oct 27 10:05:07 2026] - Server IP address: 10.11.4.4
 [Tue Oct 27 10:05:07 2026] - Server is initialized
-[Tue Oct 27 10:05:16 2026] - Player 1 is CONNECTED (10.11.4.4)
+[Tue Oct 27 10:05:16 2026] - CONNECTION Player 1 (10.11.4.4)
 [Tue Oct 27 10:05:17 2026] - RECEIVED 'LOOK' FROM PLAYER 1
 [Tue Oct 27 10:05:19 2026] - RECEIVED 'CONNECT finorako' FROM PLAYER 1
-[Tue Oct 27 10:05:19 2026] - Client fd 4 has changed his name UNAUTHENTICATED
-into finorako
 ```
 
 ### Abuse pattern
@@ -193,7 +196,7 @@ After that, you can re-run make again and it should fix the problem.
 Now you can:
 
 - `make run-server` to lunch the server.
-- `make run-client-cli SERVER_IP={server_ip}` to lunch the client based cli.
+- `make run-client SERVER_IP={server_ip}` to lunch the client based cli.
 - `make run-client-gui SERVER_IP={server_ip}` to lunch the client based gui.
 
 ## Protocol Implementation
@@ -227,6 +230,11 @@ The client GUI was all done by `mrazakam`
 
 The world design was designed by `finorako`
 
+### World Design
+
+Bellow is a representation of our our building such as how the
+items and such are shared between world.
+
 ![World graph representation](./images/world.png)
 
 ## What need to be improvised
@@ -246,3 +254,8 @@ of our implementation better.
 **Persistent**: Our current project, doesn't store the game progress, but as we
 played it we think that implementing a persistent data is much more interesting
 for this project.
+
+### AI Usage
+
+Ai was used to debug some functionality in our implementation as we encountered
+errors we didn't quit understood.

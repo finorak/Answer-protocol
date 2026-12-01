@@ -19,6 +19,7 @@ class Header : public Component
         ProgressBar *health_bar;
         Text *health_value;
         Text *group_value;
+        Text* server_value;
 
         int width;
         int stat_gap;
@@ -35,6 +36,7 @@ class Header : public Component
         void update_username(const std::string &username);
         void render(int origin_x = 0, int origin_y = 0) override;
         void update_hp();
+        void update_on_server();
         ~Header();
 };
 

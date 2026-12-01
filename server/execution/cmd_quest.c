@@ -6,7 +6,7 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 09:35:31 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/27 06:32:40 by irraheri         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:58:28 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	ok_quest(t_quest *quest, int client_fd, t_world *g_world,
 	if (!g_world || !result)
 		return ;
 	log_date();
-	ft_printf("power off quest:%s from npc:%s\n", quest->id,
+	ft_printf("INFO: QUEST power off quest:%s from npc:%s\n", quest->id,
 		quest->npc_owner_id);
 	quest->available = 0;
 	append_in(quest->id, &get_player_by_fd(client_fd, g_world)->quests);
@@ -44,8 +44,6 @@ int	cmd_quest(t_command test, int client_fd, t_world *g_world, t_signal *result)
 	if (!g_world || !result)
 		return (0);
 	npc = get_npc_by_id(test.message, g_world);
-	if (npc)
-		printf("npc quest id: %s\n", npc->quest_id);
 	if (npc == NULL || !(in(npc->id, get_room_by_player_fd(client_fd,
 					g_world)->npcs)))
 		return (strcpy(result->message, "ERR 404 NPC_NOT_FOUND\n"), 1);

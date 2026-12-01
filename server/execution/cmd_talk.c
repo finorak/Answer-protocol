@@ -6,7 +6,7 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 09:35:49 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/20 07:48:03 by finorako         ###   ########.fr       */
+/*   Updated: 2026/11/16 11:23:28 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	cmd_talk(t_command test, int client_fd, t_world *g_world, t_signal *result)
 		strcat_double_quoted(result->message, "");
 	strcat(result->message, " }\n");
 	log_date();
+	ft_printf("INFO: DIALOGUE\n");
 	if (dialogue)
 		npc->dialogue_index = (npc->dialogue_index + 1) % npc->dialogues.len;
 	return (1);

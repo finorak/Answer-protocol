@@ -63,7 +63,7 @@ int	add_player(int client_fd, char *ip, t_world *world)
 		i++;
 	}
 	log_date();
-	ft_printf("EXCEDED MAX_PLAYER (%d)\n", MAX_PLAYER);
+	ft_printf("WARNING: EXCEDED MAX_PLAYER (%d)\n", MAX_PLAYER);
 	return (0);
 }
 
@@ -92,7 +92,7 @@ void	remove_player(int client_fd, t_world *world)
 	if (!world)
 		return ;
 	log_date();
-	ft_printf("INFO: Player %d DISCONNECTED\n", player_id(client_fd, *world));
+	ft_printf("INFO: DISCONNECTION Player %d\n", player_id(client_fd, *world));
 	player = get_player_by_fd(client_fd, world);
 	room = get_room_by_player_fd(client_fd, world);
 	snprintf(temp, sizeof(temp), "%d", player->fd);

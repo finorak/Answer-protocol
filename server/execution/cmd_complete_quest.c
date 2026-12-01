@@ -6,7 +6,7 @@
 /*   By: irraheri <irraheri@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 09:33:59 by irraheri          #+#    #+#             */
-/*   Updated: 2026/10/24 10:39:25 by irraheri         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:42:47 by irraheri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	cmd_complete_quest(t_command test, int client_fd, t_world *g_world,
 	if (!in(test.message, get_player_by_fd(client_fd, g_world)->quests))
 		return (strcpy(result->message, "ERR 404 QUEST_NOT_FOUND\n"), 1);
 	log_date();
-	printf("Actualizing quest %s\n", test.message);
+	printf("INFO: QUEST actualization %s\n", test.message);
 	strcpy(result->message, "OK done_missions=");
 	if (complete_quest(get_quest_by_id(test.message, g_world), g_world,
 			client_fd))
